@@ -1,0 +1,24 @@
+# Copy this file to .dev.vars for local testing (never commit .dev.vars to GitHub!)
+APP_NAME=LeadComet
+APP_URL=http://localhost:8787
+ADMIN_EMAIL=you@bradshawworks.com
+FROM_EMAIL=LeadComet <noreply@mail.bradshawworks.com>
+
+# Local dev / demo mode:
+# - Enables quick-switch login buttons on the sign-in screen
+# - Enables simulated Outbox viewer & "Fast-Forward Next Follow-Up" button
+# SET DEV_MODE=false IN PRODUCTION!
+DEV_MODE=true
+
+# Secret used to sign 1-tap email action links (generate with: openssl rand -hex 32)
+ACTION_SECRET=replace-with-a-long-random-secret-key-at-least-32-chars
+
+# Email provider: "simulated" (free local log, zero account needed) or "resend"
+EMAIL_PROVIDER=simulated
+RESEND_API_KEY=
+
+# Future plug-in providers (leave disabled for $0 v1)
+SMS_PROVIDER=disabled
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+VOICE_PROVIDER=disabled

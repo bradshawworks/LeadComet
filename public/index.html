@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeadComet — Sign In</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="Automated lead follow-up and estimate tracking for service businesses by Bradshaw Works." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body class="auth-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/">
+        <span class="brand-mark" id="brand-mark"></span>
+        <span>LeadComet</span>
+        <span class="brand-sub">Bradshaw Works</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="/demo" class="btn btn-ghost btn-sm">Demo Form Site</a>
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="card auth-card">
+      <h1>Welcome back</h1>
+      <p class="lead">Sign in with your email — no password to remember. We'll send a one-time link straight to your inbox.</p>
+
+      <div id="auth-alert" class="banner hidden" role="status"></div>
+
+      <form id="magic-form">
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" type="email" required placeholder="you@yourbusiness.com" autocomplete="email" />
+        </div>
+        <button type="submit" id="magic-submit" class="btn btn-primary" style="width:100%;padding:12px;">
+          Send Sign-In Link
+        </button>
+      </form>
+
+      <div id="dev-login-section" class="hidden">
+        <div class="divider">Local Test Mode — One-Click Sign In</div>
+        <div id="dev-account-list"></div>
+        <p class="xs muted" style="margin:12px 0 0;text-align:center;">
+          Shown only when <code>DEV_MODE=true</code>. Hidden automatically in production.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

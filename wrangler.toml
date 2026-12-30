@@ -1,0 +1,39 @@
+name = "leadcomet"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve static dashboard files & embed.js from ./public
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Custom subdomain route — uncomment after adding bradshawworks.com to Cloudflare DNS
+# routes = [
+#   { pattern = "leadcomet.bradshawworks.com", custom_domain = true }
+# ]
+
+# Single Cron Trigger checks due owner reminders & estimate follow-ups every 15 minutes
+# (Cloudflare Workers Free plan allows up to 3 Cron Triggers per Worker)
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Cloudflare D1 database binding
+# Replace database_id with the ID printed by: npm run db:create
+[[d1_databases]]
+binding = "DB"
+database_name = "leadcomet-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Non-secret defaults (override locally in .dev.vars, set secrets with: npx wrangler secret put <NAME>)
+[vars]
+APP_NAME = "LeadComet"
+APP_URL = "http://localhost:8787"
+FROM_EMAIL = "LeadComet <noreply@mail.bradshawworks.com>"
+ADMIN_EMAIL = "admin@bradshawworks.com"
+DEV_MODE = "true"
+EMAIL_PROVIDER = "simulated"
+SMS_PROVIDER = "disabled"
+VOICE_PROVIDER = "disabled"

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Summit Remodeling LLC — Sample Contractor Site (LeadComet Demo)</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <script src="/js/theme.js"></script>
+  <style>
+    .demo-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+      padding-top: 28px;
+    }
+    .demo-hero h1 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.1; margin-bottom: 14px; }
+    .demo-points { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-direction: column; gap: 10px; color: var(--text-secondary); font-size: 0.94rem; }
+    .demo-points li::before { content: '✓'; color: var(--brand-strong); font-weight: 700; margin-right: 10px; }
+    .consent-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 16px; }
+    .consent-row input { width: auto; margin-top: 3px; }
+    @media (max-width: 860px) { .demo-hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/demo">
+        <span style="font-weight:700;">Summit Remodeling</span>
+        <span class="brand-sub">Sample Static Client Site</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="/" class="btn btn-secondary btn-sm">&larr; Back to LeadComet</a>
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <span><strong>Live Demo:</strong> This page represents one of your existing static HTML client sites. Its form is wired up with <strong>only</strong> <code>data-leadcomet="lc_summit_demo_8f2a"</code> and <code>/embed.js</code>.</span>
+    </div>
+
+    <div class="demo-hero">
+      <div>
+        <h1>Kitchens, Baths &amp; Decks Built Right.</h1>
+        <p class="secondary" style="font-size:1.05rem;line-height:1.6;">
+          Submit a test project request on the right, then jump into LeadComet as <strong>Summit Remodeling</strong> or <strong>Admin</strong> to see:
+        </p>
+        <ul class="demo-points">
+          <li>The new lead saved straight into D1 under Summit Remodeling</li>
+          <li>Instant confirmation email sent to the homeowner (in Outbox)</li>
+          <li>Instant owner alert email with clickable 1-tap action buttons</li>
+          <li>2-hour &amp; 12-hour unfollowed reminders queued automatically</li>
+          <li>Day 3 &amp; Day 7 estimate check-ins when marked Estimate Sent</li>
+        </ul>
+      </div>
+
+      <div class="card card-pad">
+        <h2 style="font-size:1.25rem;margin-bottom:6px;">Request a Free Estimate</h2>
+        <p class="small muted" style="margin:0 0 18px;">We respond promptly with transparent pricing.</p>
+
+        <!-- EXACTLY how any static client website connects to LeadComet -->
+        <form data-leadcomet="lc_summit_demo_8f2a" id="demo-estimate-form">
+          <div class="field">
+            <label for="f-name">Your name *</label>
+            <input id="f-name" name="name" type="text" required placeholder="Alex Morgan" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-email">Email *</label>
+              <input id="f-email" name="email" type="email" required placeholder="alex@example.com" />
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" placeholder="(503) 555-0177" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-service">Project type</label>
+            <select id="f-service" name="service">
+              <option value="Kitchen Remodel">Kitchen Remodel</option>
+              <option value="Bathroom Remodel">Bathroom Remodel</option>
+              <option value="Deck / Patio Build">Deck / Patio Build</option>
+              <option value="Interior Painting">Interior Painting</option>
+              <option value="Exterior Painting">Exterior Painting</option>
+              <option value="Basement Finishing">Basement Finishing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Tell us about your project</label>
+            <textarea id="f-msg" name="message" rows="3" placeholder="Approximate size, timeline, or goals..."></textarea>
+          </div>
+          <label class="consent-row">
+            <input type="checkbox" name="sms_consent" />
+            <span>Optional future SMS consent: I agree to receive project follow-up texts (ready for Phase 2 A2P 10DLC).</span>
+          </label>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Send Free Estimate Request</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- The ONE script tag added to every client's static site -->
+  <script src="/embed.js" defer></script>
+</body>
+</html>

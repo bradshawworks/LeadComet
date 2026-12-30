@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeadComet — Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/admin">
+        <span class="brand-mark" id="brand-mark"></span>
+        <span>LeadComet</span>
+        <span class="brand-sub">Admin Console</span>
+      </a>
+      <nav class="topbar-nav">
+        <button type="button" class="nav-tab active" data-tab="clients">Clients</button>
+        <button type="button" class="nav-tab" data-tab="outbox">Outbox &amp; Scheduler</button>
+      </nav>
+      <div class="topbar-actions">
+        <a href="/demo" class="btn btn-secondary btn-sm">Open Demo Site</a>
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="mode-banner" class="banner hidden"></div>
+
+    <!-- TAB: CLIENTS -->
+    <section id="tab-clients">
+      <div class="page-head">
+        <div>
+          <h1>Client Sites</h1>
+          <p>Create a client, copy their 1-line embed snippet, and pause or resume automation anytime.</p>
+        </div>
+        <button type="button" id="new-client-btn" class="btn btn-primary">+ New Client</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Active Clients</div>
+          <div class="kpi-value kpi-accent" id="adm-active">0</div>
+          <div class="kpi-sub" id="adm-total-clients">0 total accounts</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Total Leads</div>
+          <div class="kpi-value" id="adm-leads">0</div>
+          <div class="kpi-sub" id="adm-unfollowed">0 awaiting reply</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pending Follow-Ups</div>
+          <div class="kpi-value" id="adm-jobs">0</div>
+          <div class="kpi-sub">Queued reminders &amp; quotes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Client Revenue Won</div>
+          <div class="kpi-value" id="adm-won">$0</div>
+          <div class="kpi-sub" id="adm-msgs">0 emails sent (30d)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Business</th>
+                <th>Status</th>
+                <th>Timing (Rem / Est)</th>
+                <th>Leads (New)</th>
+                <th>Won Value</th>
+                <th>SMS / A2P</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody">
+              <tr><td colspan="7" class="empty">Loading clients...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: OUTBOX & SCHEDULER -->
+    <section id="tab-outbox" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1>Outbox &amp; Scheduler Test Bench</h1>
+          <p>Inspect every confirmation, alert, reminder, and follow-up email — and click 1-tap links directly.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" id="run-due-btn" class="btn btn-secondary btn-sm">Run Due Jobs Now</button>
+          <button type="button" id="ff-cron-btn" class="btn btn-primary btn-sm hidden">Fast-Forward Next Job &amp; Send</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-head">
+          <h2>Pending Scheduled Jobs</h2>
+          <span class="xs muted" id="pending-count">0 queued</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Lead</th>
+                <th>Type</th>
+                <th>Step</th>
+                <th>Scheduled For</th>
+              </tr>
+            </thead>
+            <tbody id="pending-tbody">
+              <tr><td colspan="5" class="empty">No pending jobs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Recent Outbound Messages</h2>
+          <button type="button" id="refresh-outbox-btn" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+        <div id="outbox-list"><div class="empty">Loading messages...</div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create Client Modal -->
+  <div id="client-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="font-size:1.15rem;">Add Contractor Client</h2>
+        <button type="button" id="close-client-modal" class="btn-icon">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="new-client-form">
+          <div class="field">
+            <label for="c-biz">Business name *</label>
+            <input id="c-biz" type="text" required placeholder="Cascade Roof &amp; Gutter" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="c-owner">Owner name *</label>
+              <input id="c-owner" type="text" required placeholder="Jordan Hayes" />
+            </div>
+            <div class="field">
+              <label for="c-phone">Owner phone</label>
+              <input id="c-phone" type="tel" placeholder="(503) 555-0199" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-email">Owner login &amp; alert email *</label>
+            <input id="c-email" type="email" required placeholder="jordan@cascaderoof.com" />
+          </div>
+          <div class="field">
+            <label for="c-site">Client website URL</label>
+            <input id="c-site" type="url" placeholder="https://cascaderoof.com" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="c-rem">Owner reminders (hours)</label>
+              <input id="c-rem" type="text" value="2, 12" />
+              <span class="hint">Comma-separated, e.g. 2, 12</span>
+            </div>
+            <div class="field">
+              <label for="c-est">Estimate follow-ups (days)</label>
+              <input id="c-est" type="text" value="3, 7" />
+              <span class="hint">Comma-separated, e.g. 3, 7</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Client &amp; Generate Snippet</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snippet Modal -->
+  <div id="snippet-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="snip-title" style="font-size:1.15rem;">Embed Snippet</h2>
+        <button type="button" id="close-snippet-modal" class="btn-icon">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="small secondary" style="margin-top:0;">Paste this into the client's static HTML site and deploy on Cloudflare Pages:</p>
+        <div class="code-box" id="snip-code"></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="copy-modal-snip" class="btn btn-primary btn-sm">Copy Snippet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
